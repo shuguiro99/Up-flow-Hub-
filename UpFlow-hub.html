@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Up-Flow Hub</title>
+  <style>
+    :root {
+      --primary: #0078d7;
+      --gradient: linear-gradient(90deg, #0078d7, #00bcd4);
+      --dark-bg: #121212;
+      --dark-card: #1e1e1e;
+      --light-bg: #f5f5f5;
+      --light-card: #ffffff;
+      --font: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.light {
+      background-color: var(--light-bg);
+      color: #222;
+    }
+
+    body.dark {
+      background-color: var(--dark-bg);
+      color: #eee;
+    }
+
+    /* Login */
+    #login-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      gap: 15px;
+      background: var(--gradient);
+      color: white;
+    }
+
+    #login-screen input, #login-screen button {
+      padding: 12px;
+      width: 280px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    #login-screen input {
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    #login-screen button {
+      background-color: white;
+      color: #0078d7;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    #login-screen button:hover {
+      background-color: #e0e0e0;
+    }
+
+    /* Cabeçalho */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background: var(--gradient);
+      color: white;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 24px;
+    }
+
+    header input {
+      padding: 10px;
+      width: 220px;
+      border-radius: 8px;
+      border: none;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    header button {
+      margin-left: 10px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: white;
+      color: #0078d7;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    header button:hover {
+      background-color: #e0e0e0;
+    }
+
+    /* Navegação */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 30px;
+      background-color: var(--primary);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    nav button:hover {
+      transform: scale(1.05);
+    }
+
+    /* Abas */
+    .tab {
+      display: none;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .tab.active {
+      display: block;
+    }
+
+    .tab-card {
+      background-color: var(--light-card);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      transition: background 0.3s;
+    }
+
+    body.dark .tab-card {
+      background-color: var(--dark-card);
+    }
+
+    .tab-card h2 {
+      margin-bottom: 10px;
+    }
+
+    /* Campo secreto */
+    #secret {
+      display: block;
+      margin: 30px auto;
+      padding: 12px;
+      width: 250px;
+      border-radius: 8px;
+      border: none;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- Tela de Login -->
+  <div id="login-screen">
+    <h2>Up-Flow Hub 🔐</h2>
+    <input type="text" id="username" placeholder="Nome de usuário" />
+    <input type="password" id="password" placeholder="Senha" />
+    <button onclick="login()">Entrar</button>
+  </div>
+
+  <!-- Conteúdo principal -->
+  <div id="main-content" style="display: none;">
+    <header>
+      <h1>Bem-vindo, <span id="user-display"></span>!</h1>
+      <div>
+        <button onclick="toggleTheme()">🌗 Tema</button>
+        <input type="text" id="search" placeholder="Pesquisar ou colar link" />
+        <button onclick="search()">🔍</button>
+      </div>
+    </header>
+
+    <nav>
+      <button onclick="showTab('musica')">🎵 Música</button>
+      <button onclick="showTab('redes')">📱 Redes</button>
+      <button onclick="showTab('jogos')">🎮 Jogos</button>
+      <button onclick="showTab('util')">🧰 Utilitários</button>
+    </nav>
+
+    <section id="musica" class="tab active">
+      <div class="tab-card">
+        <h2>🎧 Música</h2>
+        <p>Spotify, Deezer, YouTube Music, SoundCloud...</p>
+      </div>
+    </section>
+
+    <section id="redes" class="tab">
+      <div class="tab-card">
+        <h2>📱 Redes Sociais</h2>
+        <p>Instagram, TikTok, WhatsApp Web, Twitter...</p>
+      </div>
+    </section>
+
+    <section id="jogos" class="tab">
+      <div class="tab-card">
+        <h2>🎮 Jogos</h2>
+        <p>Roblox, Minecraft Web, Poki, Krunker...</p>
+      </div>
+    </section>
+
+    <section id="util" class="tab">
+      <div class="tab-card">
+        <h2>🧰 Utilitários</h2>
+        <p>Google Docs, Tradutor, Calculadora, Notion...</p>
+      </div>
+    </section>
+
+    <input type="text" id="secret" placeholder="Digite /admin..." />
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      if (user && pass) {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+        document.getElementById('user-display').textContent = user;
+      } else {
+        alert('Preencha nome de usuário e senha!');
+      }
+    }
+
+    function showTab(tabId) {
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach(tab => tab.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      document.body.classList.toggle('light');
+    }
+
+    function search() {
+      const query = document.getElementById('search').value;
+      if (query.startsWith('http')) {
+        window.open(query, '_blank');
+      } else {
+        window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, '_blank');
+      }
+    }
+
+    document.getElementById('secret').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        const value = e.target.value.trim();
+        if (value === '/admin') {
+          alert('🔓 Painel secreto ativado!');
+        }
+      }
+    });
+
+    window.onload = () => {
+      document.body.classList.add('light');
+    };
+  </script>
+</body>
+</html>
