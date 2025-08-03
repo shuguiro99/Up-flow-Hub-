@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Up-Flow Hub</title>
+  <style>
+    /* Reset básico */
+    body, h1, h2, input, button, section {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      box-sizing: border-box;
+    }
+
+    /* Tema claro */
+    body.light {
+      background-color: #f5f5f5;
+      color: #222;
+    }
+
+    /* Tema escuro */
+    body.dark {
+      background-color: #1e1e1e;
+      color: #eee;
+    }
+
+    /* Login */
+    #login-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      gap: 10px;
+    }
+
+    #login-screen input, #login-screen button {
+      padding: 10px;
+      width: 250px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    /* Cabeçalho */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      background-color: #0078d7;
+      color: white;
+    }
+
+    header input {
+      padding: 8px;
+      width: 200px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    /* Navegação */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    nav button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background-color: #0078d7;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Abas */
+    .tab {
+      padding: 20px;
+      display: none;
+    }
+
+    .tab.active {
+      display: block;
+    }
+
+    /* Campo secreto */
+    #secret {
+      margin: 20px;
+      padding: 10px;
+      width: 200px;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+    }
+  </style>
+</head>
+<body>
+  <!-- Tela de Login -->
+  <div id="login-screen">
+    <h2>Up-Flow Hub 🔐</h2>
+    <input type="text" id="username" placeholder="Nome de usuário">
+    <input type="password" id="password" placeholder="Senha">
+    <button onclick="login()">Entrar</button>
+  </div>
+
+  <!-- Conteúdo principal -->
+  <div id="main-content" style="display: none;">
+    <!-- Cabeçalho -->
+    <header>
+      <h1>Bem-vindo, <span id="user-display"></span>!</h1>
+      <button onclick="toggleTheme()">🌗 Tema</button>
+      <input type="text" id="search" placeholder="Pesquisar ou colar link">
+      <button onclick="search()">🔍</button>
+    </header>
+
+    <!-- Abas de categorias -->
+    <nav>
+      <button onclick="showTab('musica')">🎵 Música</button>
+      <button onclick="showTab('redes')">📱 Redes Sociais</button>
+      <button onclick="showTab('jogos')">🎮 Jogos</button>
+      <button onclick="showTab('util')">🧰 Utilitários</button>
+    </nav>
+
+    <!-- Conteúdo das abas -->
+    <section id="musica" class="tab active">🎧 Spotify, Deezer, YouTube Music...</section>
+    <section id="redes" class="tab">📸 Instagram, TikTok, WhatsApp Web...</section>
+    <section id="jogos" class="tab">🕹️ Roblox, Minecraft Web, Poki...</section>
+    <section id="util" class="tab">📚 Google Docs, Tradutor, Calculadora...</section>
+
+    <!-- Comando secreto -->
+    <input type="text" id="secret" placeholder="Digite /admin...">
+  </div>
+
+  <script>
+    // Login simples
+    function login() {
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      if (user && pass) {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+        document.getElementById('user-display').textContent = user;
+      } else {
+        alert('Preencha nome de usuário e senha!');
+      }
+    }
+
+    // Troca de abas
+    function showTab(tabId) {
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach(tab => tab.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    // Alternância de tema
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      document.body.classList.toggle('light');
+    }
+
+    // Pesquisa ou link
+    function search() {
+      const query = document.getElementById('search').value;
+      if (query.startsWith('http')) {
+        window.open(query, '_blank');
+      } else {
+        window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, '_blank');
+      }
+    }
+
+    // Comando secreto
+    document.getElementById('secret').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        const value = e.target.value.trim();
+        if (value === '/admin') {
+          alert('🔓 Painel secreto ativado!');
+          // Aqui você pode adicionar funções extras
+        }
+      }
+    });
+
+    // Tema padrão
+    window.onload = () => {
+      document.body.classList.add('light');
+    };
+  </script>
+</body>
+  </html>
